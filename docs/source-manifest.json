@@ -13260,8 +13260,8 @@
     },
     {
       "path": "glb-assets.mjs",
-      "bytes": 1838,
-      "sha256": "efccd76c97353266dcda1314374e78d64da9e935a22064c4a14565475fda17f6",
+      "bytes": 1854,
+      "sha256": "e470e4e6979649cd3f8b9488406ef0da1dc0cba55103fca7ac03b91296397956",
       "source_urls": [
         "sites-source://appgprj_6ab09b8e6ae88191bf61717b47c9d5e2/b11a057b82e2f9002b280d0658bc1119f02db331/dist/glb-assets.mjs"
       ],
@@ -13269,7 +13269,10 @@
         "https://jouandbou.rafiadiguna3.chatgpt.site/glb-assets.mjs?v=114"
       ],
       "native_sha256": "efccd76c97353266dcda1314374e78d64da9e935a22064c4a14565475fda17f6",
-      "native_bytes": 1838
+      "native_bytes": 1838,
+      "published_sha256": "efccd76c97353266dcda1314374e78d64da9e935a22064c4a14565475fda17f6",
+      "published_bytes": 1838,
+      "modified_locally": true
     },
     {
       "path": "house-callout.css",
@@ -13449,8 +13452,8 @@
     },
     {
       "path": "models.mjs",
-      "bytes": 7549,
-      "sha256": "3d499b30867686647d10e189adbf52be05f43dc4b723c024cb5b09daedecb477",
+      "bytes": 7567,
+      "sha256": "fc4218405190152802941a8dbfaa684f22c454982281df0a99d1d1fdcb0ca45a",
       "source_urls": [
         "sites-source://appgprj_6ab09b8e6ae88191bf61717b47c9d5e2/b11a057b82e2f9002b280d0658bc1119f02db331/dist/models.mjs"
       ],
@@ -13458,7 +13461,10 @@
         "https://jouandbou.rafiadiguna3.chatgpt.site/models.mjs?v=114"
       ],
       "native_sha256": "3d499b30867686647d10e189adbf52be05f43dc4b723c024cb5b09daedecb477",
-      "native_bytes": 7549
+      "native_bytes": 7549,
+      "published_sha256": "3d499b30867686647d10e189adbf52be05f43dc4b723c024cb5b09daedecb477",
+      "published_bytes": 7549,
+      "modified_locally": true
     },
     {
       "path": "navigation.mjs",
@@ -15341,6 +15347,60 @@
         "repository://scripts/build-brand-assets.mjs"
       ],
       "authored_locally": true
+    },
+    {
+      "path": "assets/gpu-mobile-jh15.bin",
+      "bytes": 1653959,
+      "sha256": "72f1ba6bcb2fced55b24245ec5fe3d9c03ddd77c66486f582bfe83bf898c5ad0",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
+    },
+    {
+      "path": "assets/gpu-mobile-jh15.json",
+      "bytes": 462,
+      "sha256": "2c038958e85a294695eac2bf82087888f5adb1abdd629dc456b6bf30ea3ae363",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
+    },
+    {
+      "path": "assets/map-mobile-jh15.bin",
+      "bytes": 71409,
+      "sha256": "e44e2d92e666fe2b271db908a26560578d01cf7bca490d774750572cdde29e8e",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
+    },
+    {
+      "path": "assets/map-mobile-jh15.json",
+      "bytes": 513,
+      "sha256": "1a85da95902da584fce039d6afa58e54a6a2f127938d2f7e772ba64f1b5554b2",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
+    },
+    {
+      "path": "assets/mobile-jh15.bin",
+      "bytes": 1275414,
+      "sha256": "cca81c9ce2ff774cb0e69da9b06a45e47bdfda035294ecf636d3c14ad5d9d033",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
+    },
+    {
+      "path": "assets/mobile-jh15.json",
+      "bytes": 427,
+      "sha256": "b1bb7b10f683eeca709464a04c92c8fed9889047c1ceb6425f39905371e071a1",
+      "source_urls": [
+        "urn:sha256:a0d1dbd4e6c58103a20f877fd296684f9d3aef07ff07165a591e657b220d74d8"
+      ],
+      "modified_locally": true
     }
   ],
   "previous_sources": [

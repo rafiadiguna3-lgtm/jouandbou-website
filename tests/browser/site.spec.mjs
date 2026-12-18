@@ -19,7 +19,7 @@ async function select(page, name, mobile = false) {
 test('desktop 3D, search, zoom and project photograph viewer', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await ready(page);
-  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(25);
+  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(26);
   await page.keyboard.press('+');
   await page.keyboard.press('-');
   await select(page, 'Marboy');
@@ -85,3 +85,17 @@ test('phone navigation, two-step project exploration and landscape layout', asyn
   await expect(page.locator('#map')).toBeVisible();
   await context.close();
 });
+
+for (const mobile of [false, true]) {
+  test(`JH15 opens on ${mobile ? 'mobile' : 'desktop'}`, async ({ browser }) => {
+    const page = await browser.newPage({viewport: mobile ? {width:390,height:844} : {width:1280,height:800}, isMobile:mobile, hasTouch:mobile});
+    if (mobile) await installPhoneMapProbe(page);
+    const model = page.waitForResponse(r => r.url().includes('gpu-mobile-jh15.bin') && r.ok());
+    await ready(page);
+    await select(page, 'JH15', mobile);
+    await model;
+    await expect(page.locator('body')).toHaveClass(/model-view/);
+    await expect(page.locator('#name')).toHaveText('JH15');
+    await expect(page.locator('#number')).toHaveText('jou.house 15');
+  });
+}

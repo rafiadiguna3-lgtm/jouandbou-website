@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import * as THREE from '../site/vendor/three.module.js';
 test('authored bounds used for opaque model culling contain every GPU vertex',async()=>{
  const root=new URL('../site/assets/',import.meta.url);
- const files=(await readdir(root)).filter(name=>/^gpu-.*\.json$/.test(name));assert.equal(files.length,25);
+ const files=(await readdir(root)).filter(name=>/^gpu-.*\.json$/.test(name));assert.equal(files.length,26);
  for(const name of files){
   const meta=JSON.parse(await readFile(new URL(name,root))),bytes=await readFile(new URL(name.replace('.json','.bin'),root));
   const raw=meta.compressed?gunzipSync(bytes):bytes,positions=new Float32Array(raw.buffer,raw.byteOffset,meta.vertexCount*3);

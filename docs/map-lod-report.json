@@ -56,6 +56,13 @@
     "mapTriangles": 3400
   },
   {
+    "id": 14,
+    "sourceBytes": 1653959,
+    "mapBytes": 71409,
+    "sourceTriangles": 127281,
+    "mapTriangles": 5108
+  },
+  {
     "id": 18,
     "sourceBytes": 649067,
     "mapBytes": 65903,

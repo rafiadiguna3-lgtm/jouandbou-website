@@ -16,9 +16,9 @@ test('published frontend and asset bytes match recorded source', async () => {
     assert.ok(file.source_urls.length, `No provenance: ${file.path}`);
   }
 });
-test('all 25 interactive houses have complete GPU and software-fallback geometry', async () => {
+test('all 26 interactive houses have complete GPU and software-fallback geometry', async () => {
   const ids = [...new Set([29, 0, 9, 13, 44, ...glbIds])];
-  assert.equal(ids.length, 25);
+  assert.equal(ids.length, 26);
   for (const id of ids) for (const asset of [mobileAsset(id), `gpu-${mobileAsset(id)}`]) {
     const meta = JSON.parse(await read(`site/assets/${asset}.json`));
     const raw = await read(`site/assets/${asset}.bin`);

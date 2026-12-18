@@ -635,3 +635,9 @@ Public deployment safety: build now rejects environment files, repository intern
 - Struktur halaman About/Jou/Bou independen pada commit 793aa0b ditarik kembali setelah laporan lag. Routing, navigasi, dan template kembali ke versi sebelum perubahan tersebut.
 - Judul lowercase dan favicon center tetap dipertahankan. Perubahan SEO lanjutan ditahan sampai keluhan performa selesai diperiksa.
 - Rollback merupakan pemulihan ke baseline sebelumnya, bukan bukti bahwa penyebab lag perangkat pengguna sudah teridentifikasi.
+
+### JH15
+Registered JH15 at zero-based index 14 in models.mjs and glb-assets.mjs.
+Converted the supplied JH15 - 3D.glb to indexed GPU and expanded fallback geometry
+at (44, 96), retaining its scale and baking material and texture samples into
+surface colors. The manifest records the source GLB's SHA-256 for all four files.
