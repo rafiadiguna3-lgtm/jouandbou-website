@@ -1,6 +1,6 @@
 import {facadeScale,cleanHouse} from './refine-houses.mjs';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 
 function mesh(dir,h,prefix) {
@@ -43,6 +43,29 @@ function mesh(dir,h,prefix) {
 
 export async function buildHouses(dir){
  const src=new URL('../houses/',import.meta.url);
+ // Legacy commercial project used the JH45 filename.
+ for(const prefix of ['gpu-','map-',''])for(const ext of ['json','bin']){
+  const asset=name=>new URL('assets/'+prefix+'mobile-'+name+'.'+ext,dir);
+  const original=await readFile(asset('jh45'));
+  if(ext==='json'&&JSON.parse(original).placement.x!==146)throw Error('Expected original Rempoa asset');
+  await writeFile(asset('rempoa'),original);
+ }
+ // Bring the detached half-slab up to the bottom of the JH49 floor.
+ for(const prefix of ['gpu-','map-','']){
+  const path=ext=>new URL('assets/'+prefix+'mobile-jh49.'+ext,dir);
+  const meta=JSON.parse(await readFile(path('json')));
+  if(Math.abs(meta.bounds.min[1]-.035)>.001)continue;
+  const data=gunzipSync(await readFile(path('bin')));
+  const p=new Float32Array(data.buffer,data.byteOffset,meta.vertexCount*3);
+  let bottom=Infinity;
+  for(let i=1;i<p.length;i+=3){
+   if(p[i]<.08)p[i]+=.23746;
+   bottom=Math.min(bottom,p[i]);
+  }
+  meta.bounds.min[1]=bottom;
+  await writeFile(path('bin'),gzipSync(data));
+  await writeFile(path('json'),JSON.stringify(meta));
+ }
  const entries=[];
  for(const file of (await readdir(src)).filter(f=>/^jh\d\d\.json$/.test(f)).sort()){
   const h=JSON.parse(await readFile(new URL(file,src)));
@@ -64,7 +87,7 @@ export async function buildHouses(dir){
  await edit('models.mjs',s=>s.replace('export const houseNumber=i=>',labels+'\nexport const houseNumber=i=>i>=52?'+numbers+'[i-52]:')
   .replace('export const position=i=>','export const position=i=>i>=52?'+slots+'[i-52]:')
   .replace('if(row>0){ground','if(row>0 && row<8){ground'));
- await edit('glb-assets.mjs',s=>s.replace('String(id===45','String(id>=52?'+numbers+'[id-52]:id===45')
+ await edit('glb-assets.mjs',s=>s.replace('id=>id===51',"id=>id===44?'mobile-rempoa':id===51").replace('String(id===45','String(id>=52?'+numbers+'[id-52]:id===45')
   .replace('export const glbIds=', 'glbModels.push(...'+JSON.stringify(entries.map(e=>[e.id,e.name.toLowerCase()+'-glb']))+');\nexport const glbIds='));
  const selection=JSON.stringify(entries.map(e=>e.id));
  await edit('app.mjs',s=>{
@@ -73,9 +96,9 @@ export async function buildHouses(dir){
   return 'const fittedHouses=new Set('+selection+');\n'+facadeScale.toString()+'\n'+s.replace(anchor,anchor+
    '\n if(meta&&fittedHouses.has(current))state.scale=facadeScale(meta.bounds,view,state,modelZoom,w<700||!desktopInput());');
  });
- await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision="+JSON.stringify(entries.map(e=>e.name.toLowerCase()))+".includes(asset.slice(-4))?'house-204':"));
- await edit('renderer.mjs',s=>"import {addFacadeLines} from './facade-lines.mjs?v=204';\n"+s
-  .replace('if(lod){this.mapCommit',`if(!lod && ${selection}.includes(id) && meshes.length){
+ await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision="+JSON.stringify(['jh49',...entries.map(e=>e.name.toLowerCase())])+".includes(asset.slice(-4))?'house-205':"));
+ await edit('renderer.mjs',s=>"import {addFacadeLines} from './facade-lines.mjs?v=205';\n"+s
+  .replace('if(lod){this.mapCommit',`if(!lod && meshes.length){
    const owner=meshes[0];
    owner.userData.drawFacade=()=>addFacadeLines(THREE,owner,sharedPosition,sharedColor,meta.indexCount?new Uint32Array(buffer,meta.vertexCount*16,meta.indexCount):null);
   }
@@ -85,10 +108,14 @@ export async function buildHouses(dir){
     const show=mesh.visible&&front&&current===id&&view.t>.98;
     if(show&&!mesh.userData.facade)mesh.userData.drawFacade();
     if(mesh.userData.facade)mesh.userData.facade.visible=show;
+    if(mesh.userData.slab)mesh.userData.slab.visible=show&&view.pitch<0;
    }`));
- await edit('software-renderer.mjs',s=>"import {edgeIndices} from './facade-lines.mjs?v=204';\n"+s
-  .replace('this.offscreen.width=iw;',`if(front&&current===id&&camera.t>.98&&${selection}.includes(id)){
-   const edges=model.facadeEdges??=edgeIndices(p,c,null);
+ await edit('software-renderer.mjs',s=>"import {edgeIndices,withBase} from './facade-lines.mjs?v=205';\n"+s
+  .replace('const p=model.positions,c=',`const source=model;
+  if(front&&current===id&&camera.t>.98&&camera.pitch<0)model=source.capped??=withBase(source);
+  const p=model.positions,c=`)
+  .replace('this.offscreen.width=iw;',`if(front&&current===id&&camera.t>.98){
+   const edges=source.facadeEdges??=edgeIndices(source.positions,source.colors,null);
    for(let i=0;i<edges.length;i+=2){
     const a=edges[i]*3,b=edges[i+1]*3,dx=projected[b]-projected[a],dy=projected[b+1]-projected[a+1];
     const steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy)));
@@ -104,13 +131,13 @@ export async function buildHouses(dir){
   this.offscreen.width=iw;`));
  await writeFile(new URL('facade-lines.mjs',dir),await readFile(new URL('./facade-lines.mjs',import.meta.url)));
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
-  await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=204'));
+  await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=205'));
  }
- await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=204'));
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=205'));
  const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
  const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
  const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
- assert.equal(new Set(ids).size,50);
+ assert.equal(new Set(ids).size,50);assert.equal(new Set(ids.map(mobileAsset)).size,50);
  assert.equal(new Set(ids.map(i=>position(i).join(','))).size,50);
  for(const e of entries){
   assert.equal(mobileAsset(e.id),'mobile-'+e.name.toLowerCase());
