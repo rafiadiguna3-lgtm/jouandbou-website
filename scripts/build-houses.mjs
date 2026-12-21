@@ -1,3 +1,4 @@
+import {facadeScale,cleanHouse} from './refine-houses.mjs';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
@@ -46,6 +47,7 @@ export async function buildHouses(dir){
  for(const file of (await readdir(src)).filter(f=>/^jh\d\d\.json$/.test(f)).sort()){
   const h=JSON.parse(await readFile(new URL(file,src)));
   assert.equal(file,h.project.toLowerCase()+'.json');
+  cleanHouse(h);
   entries.push({id:h.id,name:h.project,position:[h.placement.x,h.placement.z]});
   for(const prefix of ['gpu-','map-',''])await mesh(dir,h,prefix);
  }
@@ -64,10 +66,18 @@ export async function buildHouses(dir){
   .replace('if(row>0){ground','if(row>0 && row<8){ground'));
  await edit('glb-assets.mjs',s=>s.replace('String(id===45','String(id>=52?'+numbers+'[id-52]:id===45')
   .replace('export const glbIds=', 'glbModels.push(...'+JSON.stringify(entries.map(e=>[e.id,e.name.toLowerCase()+'-glb']))+');\nexport const glbIds='));
+ const selection=JSON.stringify(entries.map(e=>e.id));
+ await edit('app.mjs',s=>{
+  const anchor='view.x+=modelPan.x;view.y+=modelPan.y;';
+  assert(s.includes(anchor));
+  return 'const fittedHouses=new Set('+selection+');\n'+facadeScale.toString()+'\n'+s.replace(anchor,anchor+
+   '\n if(meta&&fittedHouses.has(current))state.scale=facadeScale(meta.bounds,view,state,modelZoom,w<700||!desktopInput());');
+ });
+ await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision="+JSON.stringify(entries.map(e=>e.name.toLowerCase()))+".includes(asset.slice(-4))?'house-202':"));
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
-  await edit(file,s=>s.replace(/(glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=201'));
+  await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=202'));
  }
- await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=201'));
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=202'));
  const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
  const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
  const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
