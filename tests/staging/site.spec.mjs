@@ -12,7 +12,7 @@ async function ready(page) {
   expect(response.status(), 'Preview may require Vercel authentication; do not test the login screen as the website').toBe(200);
   await expect(page).toHaveTitle('Jou & Bou — A neighborhood of ideas');
   await expect(page.locator('#map')).toBeVisible();
-  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(26);
+  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(50);
 }
 async function select(page, name) {
   await page.locator('#search-toggle').click();

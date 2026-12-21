@@ -9,8 +9,8 @@ for(const phone of [false,true])test(`recognizable lightweight houses load in th
  const initialScale=await page.evaluate(()=>window.mapLoadingQA().scale);
  await page.waitForFunction(()=>{const s=window.mapLoadingQA();return s.loaded>0&&s.visible.every(id=>s.lods.includes(id));});
  expect(details.size).toBe(0);expect(lightweight.size).toBeGreaterThan(0);expect((await page.evaluate(()=>window.mapLoadingQA())).scale).toBe(initialScale);
- if(phone){await expect.poll(()=>page.evaluate(()=>window.mapLoadingQA().loaded),{timeout:15000}).toBe(26);expect((await page.evaluate(()=>window.mapLoadingQA())).lods).toContain(29);expect(details.size).toBe(0);}
- else{expect((await page.evaluate(()=>window.mapLoadingQA())).loaded).toBe(26);await page.locator('#labels button').first().focus();await expect(page.locator('#modelStatus')).toBeHidden();expect(details.size).toBe(0);}
+ if(phone){await expect.poll(()=>page.evaluate(()=>window.mapLoadingQA().loaded),{timeout:15000}).toBe(50);expect((await page.evaluate(()=>window.mapLoadingQA())).lods).toContain(29);expect(details.size).toBe(0);}
+ else{expect((await page.evaluate(()=>window.mapLoadingQA())).loaded).toBe(50);await page.locator('#labels button').first().focus();await expect(page.locator('#modelStatus')).toBeHidden();expect(details.size).toBe(0);}
  await context.close();
 });
 test('menu and phone copy paint before any model is available; hidden map defers geometry preparation',async({browser})=>{
@@ -49,7 +49,7 @@ test('phone pan alone fills JH30 and later houses while the finger is still movi
   await page.goto('/');await page.waitForFunction(()=>window.panWarmQA);const initial=await page.evaluate(()=>window.panWarmQA());
   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:200,y:400}]});await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:155,y:420}]});
   await expect.poll(()=>page.evaluate(()=>window.panWarmQA().warm)).toBe(true);release();
-  await page.waitForFunction(()=>window.panWarmQA().lods.length===26);
+  await page.waitForFunction(()=>window.panWarmQA().lods.length===50);
   const warmed=await page.evaluate(()=>window.panWarmQA());expect(warmed.interacting).toBe(true);expect(warmed.goalScale).toBe(initial.goalScale);expect(warmed.lods).toEqual(expect.arrayContaining([29,33,38,50]));expect(details).toBe(0);expect([...requests.values()]).toEqual(Array(25).fill(1));
  }finally{release();await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}).catch(()=>{});await context.close();}
 });

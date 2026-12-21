@@ -19,7 +19,7 @@ async function select(page, name, mobile = false) {
 test('desktop 3D, search, zoom and project photograph viewer', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await ready(page);
-  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(26);
+  await expect(page.locator('#labels button:not([disabled])')).toHaveCount(50);
   await page.keyboard.press('+');
   await page.keyboard.press('-');
   await select(page, 'Marboy');

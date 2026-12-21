@@ -1,0 +1,82 @@
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
+import assert from 'node:assert/strict';
+
+function mesh(dir,h,prefix) {
+ const map=prefix==='map-',indexed=!!prefix;
+ const triangles=map?h.triangles.slice(0,h.mapTriangles):h.triangles;
+ const used=new Map(),vertices=indexed&&!map?h.vertices:[],indices=[];
+ for (const tri of triangles) {
+  assert.equal(tri.length,3);
+  for(const i of tri){
+   assert(Number.isInteger(i)&&i>=0&&i<h.vertices.length);
+   if(!indexed) vertices.push(h.vertices[i]);
+   else if(!map) indices.push(i);
+   else {
+    if(!used.has(i))used.set(i,vertices.push(h.vertices[i])-1);
+    indices.push(used.get(i));
+   }
+  }
+ }
+ const n=vertices.length, data=Buffer.alloc(16*n+indices.length*4);
+ const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
+ for(const v of h.vertices)for(let j=0;j<3;j++){
+  const a=Math.fround(v[j]/1000);
+  bounds.min[j]=Math.min(bounds.min[j],a);bounds.max[j]=Math.max(bounds.max[j],a);
+ }
+ assert(bounds.min[1]>=0 && bounds.max[2]<10 && bounds.min[2]>-10);
+ vertices.forEach((v,i)=>{
+  for(let j=0;j<3;j++)data.writeFloatLE(v[j]/1000,i*12+4*j);
+  for(let j=0;j<4;j++)data[12*n+4*i+j]=v[j+3];
+ });
+ indices.forEach((v,i)=>data.writeUInt32LE(v,16*n+4*i));
+ const split=triangles.findIndex(t=>h.vertices[t[0]][6]<245);
+ const count=triangles.length*3,opaque=split<0?count:split*3;
+ const ranges=[{start:0,count:opaque,material:0,layer:'source',transparent:false},
+ {start:opaque,count:count-opaque,material:1,layer:'glass',transparent:true}].filter(r=>r.count);
+ const meta={placement:h.placement,bounds,vertexCount:n,triangleCount:triangles.length,compressed:true,ranges};
+ if(indexed)Object.assign(meta,{indexed:true,indexCount:indices.length});
+ const name='assets/'+prefix+'mobile-'+h.project.toLowerCase();
+ return Promise.all([writeFile(new URL(name+'.bin',dir),gzipSync(data)),writeFile(new URL(name+'.json',dir),JSON.stringify(meta))]);
+}
+
+export async function buildHouses(dir){
+ const src=new URL('../houses/',import.meta.url);
+ const entries=[];
+ for(const file of (await readdir(src)).filter(f=>/^jh\d\d\.json$/.test(f)).sort()){
+  const h=JSON.parse(await readFile(new URL(file,src)));
+  assert.equal(file,h.project.toLowerCase()+'.json');
+  entries.push({id:h.id,name:h.project,position:[h.placement.x,h.placement.z]});
+  for(const prefix of ['gpu-','map-',''])await mesh(dir,h,prefix);
+ }
+ assert.equal(entries.length,24);
+ async function edit(file,transform){
+  const url=new URL(file,dir),old=await readFile(url,'utf8'),out=transform(old);
+  assert.notEqual(out,old,file);
+  await writeFile(url,out);
+ }
+ const extra=entries.filter(e=>e.id>=52).sort((a,b)=>a.id-b.id);
+ const numbers=JSON.stringify(extra.map(e=>Number(e.name.slice(2))));
+ const slots=JSON.stringify(extra.map(e=>e.position));
+ const labels=entries.map(e=>'names['+e.id+']='+JSON.stringify(e.name)+';').join('\n');
+ await edit('models.mjs',s=>s.replace('export const houseNumber=i=>',labels+'\nexport const houseNumber=i=>i>=52?'+numbers+'[i-52]:')
+  .replace('export const position=i=>','export const position=i=>i>=52?'+slots+'[i-52]:')
+  .replace('if(row>0){ground','if(row>0 && row<8){ground'));
+ await edit('glb-assets.mjs',s=>s.replace('String(id===45','String(id>=52?'+numbers+'[id-52]:id===45')
+  .replace('export const glbIds=', 'glbModels.push(...'+JSON.stringify(entries.map(e=>[e.id,e.name.toLowerCase()+'-glb']))+');\nexport const glbIds='));
+ for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
+  await edit(file,s=>s.replace(/(glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=201'));
+ }
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=201'));
+ const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
+ const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
+ const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
+ assert.equal(new Set(ids).size,50);
+ assert.equal(new Set(ids.map(i=>position(i).join(','))).size,50);
+ for(const e of entries){
+  assert.equal(mobileAsset(e.id),'mobile-'+e.name.toLowerCase());
+  assert.equal(houseNumber(e.id),Number(e.name.slice(2)));
+  assert.deepEqual(position(e.id),e.position);
+  assert(world.anchors[e.id].every(Number.isFinite));
+ }
+}
