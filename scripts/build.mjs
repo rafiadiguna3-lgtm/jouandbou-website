@@ -17,7 +17,7 @@ for (const file of manifest.files) {
 await rm(new URL('dist/', root), { recursive: true, force: true });
 await cp(new URL('site/', root), new URL('dist/', root), { recursive: true });
 await buildSiteFallback(new URL('dist/',root));
-await buildProjectPages(new URL('dist/',root));
 await buildHouses(new URL('dist/',root));
+await buildProjectPages(new URL('dist/',root));
 await assertPublicFiles(fileURLToPath(new URL('dist/',root)));
 console.log(`Copied ${manifest.files.length} verified source/assets to dist/ and generated project pages.`);
