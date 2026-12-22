@@ -1,6 +1,8 @@
 import {test,expect,devices} from '@playwright/test';
 const cases=[['small-phone',{viewport:{width:320,height:568},isMobile:true,hasTouch:true}],['iphone',devices['iPhone 13']],['android',devices['Pixel 7']],['phone-landscape',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['tablet-portrait',{viewport:{width:768,height:1024},hasTouch:true}],['tablet-landscape',{viewport:{width:1024,height:768},hasTouch:true}],['narrow-desktop',{viewport:{width:820,height:900}}],['short-desktop',{viewport:{width:1024,height:500}}],['laptop',{viewport:{width:1280,height:720}}],['retina-desktop',{viewport:{width:1440,height:900},deviceScaleFactor:2}],['4k-desktop',{viewport:{width:3840,height:2160}}]];
 for(const [name,options] of cases)test(`responsive audit: ${name}`,async({browser},info)=>{
+ // The 4K run captures multiple full resolution screenshots in software rendering.
+ if(name==='4k-desktop')test.setTimeout(180000);
  const context=await browser.newContext(options),page=await context.newPage(),errors=[],bad=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith('http://127.0.0.1:4173/'))bad.push(`${r.status()} ${r.url()}`)});
  const snap=async(label)=>{await page.screenshot({path:info.outputPath(`${name}-${label}.png`)});};
  const fits=async(selector)=>{const r=await page.locator(selector).boundingBox();expect(r,selector).not.toBeNull();const {width,height}=page.viewportSize();expect(r.x,selector).toBeGreaterThanOrEqual(-1);expect(r.y,selector).toBeGreaterThanOrEqual(-1);expect(r.x+r.width,selector).toBeLessThanOrEqual(width+1);expect(r.y+r.height,selector).toBeLessThanOrEqual(height+1)};
