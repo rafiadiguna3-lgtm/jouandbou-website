@@ -1,3 +1,4 @@
+import {paceScene} from './pace-scene.mjs';
 import {tuneScene} from './tune-scene.mjs';
 import {buildDetails} from './build-details.mjs';
 import {facadeScale,cleanHouse} from './refine-houses.mjs';
@@ -135,12 +136,13 @@ export async function buildHouses(dir){
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
   await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=205'));
  }
- await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=211'));
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=212'));
  const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
  const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
  const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
  await buildDetails(dir,ids,mobileAsset,houseNumber,edit);
  await tuneScene(edit,entries);
+ await paceScene(edit);
  assert.equal(new Set(ids).size,50);assert.equal(new Set(ids.map(mobileAsset)).size,50);
  assert.equal(new Set(ids.map(i=>position(i).join(','))).size,50);
  for(const e of entries){

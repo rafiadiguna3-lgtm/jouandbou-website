@@ -7,7 +7,7 @@ function swap(source,pattern,replacement){
 }
 export async function tuneScene(edit,entries){
  await edit('app.mjs',s=>{
-  s=swap(s,/(renderer|software-renderer)\.mjs\?v=205/g,'$1.mjs?v=211');
+  s=swap(s,/(renderer|software-renderer)\.mjs\?v=205/g,'$1.mjs?v=212');
   // Keep the initial facade framing. Make room for a wider angle only once.
   s=swap(s,'function setFront(){','let orbitFit=Infinity;\nfunction setFront(){\n orbitHeader=null;orbitFit=Infinity;');
   s=swap(s,'if(meta&&fittedHouses.has(current))state.scale=facadeScale(meta.bounds,view,state,modelZoom,w<700||!desktopInput());',`if(state===goal&&meta&&fittedHouses.has(current)){
