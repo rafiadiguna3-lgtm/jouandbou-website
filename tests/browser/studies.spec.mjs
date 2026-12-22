@@ -9,7 +9,8 @@ for(const width of [390,1280])test('Study pages at '+width,async({browser})=>{
  try{
  for(const {path,name} of Object.values(studies)){
   await page.goto(path,{waitUntil:'domcontentloaded'});
-  await expect(page.locator('.study-page h1')).toHaveText(name);
+  await expect(page.locator('.study-page h1')).toHaveText(name.toLowerCase());
+  await expect(page.locator('.study-links,.study-story')).toHaveCount(0);
   await expect(page.locator('.study-page .editorial-content img.expandable-photo').first()).toBeVisible();
   await expect(page.locator('.project-close:visible,#menu-toggle:visible')).toHaveCount(1);
   const issues=await page.evaluate(()=>{
