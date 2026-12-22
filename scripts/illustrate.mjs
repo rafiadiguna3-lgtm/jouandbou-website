@@ -14,10 +14,10 @@ function png(pixels,w,h){
  for(let j=0;j<h;j++)pixels.copy(out,j*(w*3+1)+1,j*w*3,(j+1)*w*3);
  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([uint(w),uint(h),Buffer.from([8,2,0,0,0])])),chunk('IDAT',deflateSync(out)),chunk('IEND',Buffer.alloc(0))]);
 }
-function view(p,c,index,edges,angle){
+function view(p,c,index,edges,angle,pitch){
  const w=1200,h=1050,q=new Float32Array(p.length),pixels=Buffer.alloc(w*h*3),depth=new Float32Array(w*h).fill(-Infinity);
  for(let i=0;i<pixels.length;i+=3){pixels[i]=245;pixels[i+1]=244;pixels[i+2]=240}
- const a=Math.cos(angle),b=Math.sin(angle),u=Math.cos(angle*.6),v=Math.sin(angle*.6);
+ const a=Math.cos(angle),b=Math.sin(angle),u=Math.cos(pitch),v=Math.sin(pitch);
  let l=Infinity,r=-Infinity,t=Infinity,d=-Infinity;
  for(let i=0;i<p.length;i+=3){
   const x=p[i]*a-p[i+2]*b,z=p[i]*b+p[i+2]*a,y=z*v-p[i+1]*u;
@@ -57,5 +57,5 @@ export async function illustrate(dir,asset){
  const p=new Float32Array(buf.buffer,buf.byteOffset,3*n),c=new Uint8Array(buf.buffer,buf.byteOffset+n*12,n*4);
  const ix=meta.indexCount?new Uint32Array(buf.buffer,buf.byteOffset+n*16,meta.indexCount):Uint32Array.from({length:n},(_,i)=>i);
  const edges=edgeIndices(p,c,ix);
- for(const [suffix,angle] of [['front',0],['side',.48]])await writeFile(new URL('assets/'+asset+'-'+suffix+'.png',dir),view(p,c,ix,edges,angle));
+ for(const [suffix,angle,pitch] of [['front',0,0],['side',.48,.288],['left',-.48,.24],['upper',.23,.72]])await writeFile(new URL('assets/'+asset+'-'+suffix+'.png',dir),view(p,c,ix,edges,angle,pitch));
 }

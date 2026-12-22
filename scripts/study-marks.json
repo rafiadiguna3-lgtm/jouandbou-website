@@ -1,0 +1,340 @@
+{
+  "11": {
+    "icon": [
+      "M7 8H53V23H24V66H7Z",
+      "M28 26H50V66M28 44H50"
+    ],
+    "concept": "Plan transformation",
+    "type": "Residential architecture"
+  },
+  "12": {
+    "icon": [
+      "M3 26L30 7L57 26H49V66H11V26Z",
+      "M4 32V66M55 32V66"
+    ],
+    "concept": "Courtyard extension",
+    "type": "Renovation"
+  },
+  "14": {
+    "icon": [
+      "M12 20H44V66H12Z M17 29H21V44H17Z",
+      "M32 17V10H43V5H50V66"
+    ],
+    "concept": "Compact urban living",
+    "type": "Residential architecture"
+  },
+  "15": {
+    "icon": [
+      "M2 37L16 23L30 37V63H2Z M22 24L38 9L58 29V63H34V35Z",
+      "M32 28L39 21L54 36"
+    ],
+    "concept": "Open-plan tropical house",
+    "type": "Design and Build",
+    "land": 170
+  },
+  "16": {
+    "icon": [
+      "M5 20H27V66H5Z M30 8H55V66H30Z",
+      "M2 16H24M2 45H24"
+    ],
+    "concept": "Daylight from above",
+    "type": "Residential architecture"
+  },
+  "17": {
+    "icon": [
+      "M12 14H48V47H12Z M19 26H41V40H19Z M12 50H48V66H12Z",
+      "M6 15V9H54V15"
+    ],
+    "concept": "Six-metre frontage",
+    "type": "Residential architecture"
+  },
+  "18": {
+    "icon": [
+      "M9 20L31 7L51 20V66H9Z M17 26H21V42H17Z",
+      "M4 21L31 4L56 20V66"
+    ],
+    "concept": "Terrace and balcony",
+    "type": "Residential architecture"
+  },
+  "21": {
+    "icon": [
+      "M4 28H25V11L56 23V60H4Z",
+      "M25 7H57V19M11 23H21"
+    ],
+    "concept": "Layered rooflines",
+    "type": "Residential architecture"
+  },
+  "22": {
+    "icon": [
+      "M14 28L36 9L56 28V62H14Z",
+      "M10 62V16H23V18"
+    ],
+    "concept": "Room for future expansion",
+    "type": "Renovation",
+    "land": "approx. 136.5"
+  },
+  "23": {
+    "icon": [
+      "M4 9H49V36H21V24H4Z M6 40H56V62H6Z",
+      "M53 22H57V36M4 28V36H17"
+    ],
+    "concept": "Inner courtyard",
+    "type": "Residential architecture"
+  },
+  "24": {
+    "icon": [
+      "M20 19L37 7L53 19V66H20Z M22 34H51V38H22Z",
+      "M17 26L6 35V66"
+    ],
+    "concept": "Garden seating",
+    "type": "Residential architecture"
+  },
+  "26": {
+    "icon": [
+      "M4 24H16V12H48V61H4Z",
+      "M51 30H57V61M2 20H13"
+    ],
+    "concept": "Layered entrance",
+    "type": "Architecture and interiors"
+  },
+  "28": {
+    "icon": [
+      "M8 8H52V65H8Z M18 23H41V32H18Z M8 43H52V46H8Z",
+      "M4 15V63M56 15V63"
+    ],
+    "concept": "Recessed openings",
+    "type": "Residential architecture"
+  },
+  "29": {
+    "icon": [
+      "M13 5H47V66H13Z M13 16H30V19H13Z M19 34H42V42H19Z",
+      "M9 44V66M51 42V66"
+    ],
+    "concept": "Vertical living",
+    "type": "Residential architecture"
+  },
+  "31": {
+    "icon": [
+      "M20 9H56V62H20Z M27 34H56V40H27Z",
+      "M16 18H5V62M9 26V38"
+    ],
+    "concept": "Garden thresholds",
+    "type": "Residential architecture"
+  },
+  "32": {
+    "icon": [
+      "M22 10H55V42H22Z M30 15H47V34H30Z M5 45H55V62H5Z",
+      "M5 41V17H18M14 6H57"
+    ],
+    "concept": "Terrace and pond",
+    "type": "Residential architecture"
+  },
+  "33": {
+    "icon": [
+      "M5 12H44V16H55V63H5Z M18 24H42V40H18Z",
+      "M13 20H47M13 44H47"
+    ],
+    "concept": "Courtyard and skylight",
+    "type": "Residential architecture"
+  },
+  "34": {
+    "icon": [
+      "M8 20L22 10L54 23V62H8Z",
+      "M2 20L22 5L58 19M4 25V62"
+    ],
+    "concept": "Sheltered outdoor rooms",
+    "type": "Residential architecture"
+  },
+  "35": {
+    "icon": [
+      "M10 12H28V66H10Z M31 6H51V66H31Z M34 25H51V42H34Z",
+      "M6 24V66"
+    ],
+    "concept": "Screened courtyard",
+    "type": "Residential architecture"
+  },
+  "36": {
+    "icon": [
+      "M6 19H54V66H6Z M15 30H54V46H15Z",
+      "M19 32V44M25 32V44M31 32V44M37 32V44M43 32V44M49 32V44"
+    ],
+    "concept": "Vertical screening",
+    "type": "Architecture and interiors"
+  },
+  "37": {
+    "icon": [
+      "M4 10H56V46H47V20H4Z M4 24H43V46H4Z M4 50H56V63H4Z",
+      "M8 28V42H24V28Z"
+    ],
+    "concept": "Home and workspace",
+    "type": "Renovation"
+  },
+  "38": {
+    "icon": [
+      "M13 5H48V66H13Z M17 12H39V36H17Z M17 41H39V45H17Z",
+      "M9 16V66"
+    ],
+    "concept": "Framed openings",
+    "type": "Facade redesign"
+  },
+  "39": {
+    "icon": [
+      "M11 6H29V66H11Z M33 11H51V41H33Z M33 45H55V66H33Z",
+      "M6 17V65"
+    ],
+    "concept": "Screened frontage",
+    "type": "Residential architecture"
+  },
+  "40": {
+    "icon": [
+      "M4 28L39 13L56 20V60H4Z M6 37H26V41H6Z",
+      "M2 24L39 8L58 16"
+    ],
+    "concept": "Work and family life",
+    "type": "Residential architecture"
+  },
+  "41": {
+    "icon": [
+      "M7 10H29V64H7Z M33 15H53V64H33Z M13 26H24V37H13Z",
+      "M5 6H31M36 11V6H47V11"
+    ],
+    "concept": "Guest accommodation",
+    "type": "Residential architecture"
+  },
+  "42": {
+    "icon": [
+      "M10 11H54V34H10Z M6 42H54V64H6Z",
+      "M6 36V24M11 38H52"
+    ],
+    "concept": "Daylight and planting",
+    "type": "Residential architecture"
+  },
+  "43": {
+    "icon": [
+      "M10 7H44V65H10Z M12 12V30Q17 37 22 30V12Z",
+      "M48 14H53V65"
+    ],
+    "concept": "Perforated facade",
+    "type": "Residential architecture"
+  },
+  "44": {
+    "icon": [
+      "M3 19H57V32H3Z M3 36H23V57H3Z M26 36H57V57H26Z",
+      "M5 15H55M24 40V57"
+    ],
+    "concept": "Privacy along a busy road",
+    "type": "Architecture and interiors"
+  },
+  "45": {
+    "icon": [
+      "M11 7H49V24H11Z M12 36L24 27L36 36V48H12Z M11 52H49V66H11Z",
+      "M39 29H48V48H40"
+    ],
+    "concept": "Planted ledge",
+    "type": "Residential architecture"
+  },
+  "46": {
+    "icon": [
+      "M5 21H25V44H5Z M28 10H53V44H28Z M5 48H53V62H5Z",
+      "M4 17V10H24M2 6H57"
+    ],
+    "concept": "Flexible gathering spaces",
+    "type": "Architecture and interiors"
+  },
+  "47": {
+    "icon": [
+      "M4 13H56V24H4Z M4 27H28V62H4Z M31 27H56V62H31Z",
+      "M9 9H51"
+    ],
+    "concept": "Poolside living",
+    "type": "Residential architecture"
+  },
+  "48": {
+    "icon": [
+      "M10 5H48V24H39V44H10Z M10 48H50V66H10Z",
+      "M43 28H52V45H43Z"
+    ],
+    "concept": "Terracotta accents",
+    "type": "Architecture and interiors"
+  },
+  "49": {
+    "icon": [
+      "M3 13H14V62H3Z M18 20H42V62H18Z M46 13H57V62H46Z",
+      "M18 16H42"
+    ],
+    "concept": "Private frontage, open interior",
+    "type": "Architecture and interiors"
+  },
+  "50": {
+    "icon": [
+      "M18 15L30 4L47 20V66H18Z M18 31L30 20L47 36V40L30 24L18 35Z",
+      "M14 15L9 20V66M51 23V66"
+    ],
+    "concept": "Vertical zoning",
+    "type": "Architecture and interiors"
+  },
+  "51": {
+    "icon": [
+      "M2 22L15 16L28 22V57H2Z M32 22L45 16L58 22V57H32Z",
+      "M1 18L15 12L28 18M32 18L45 12L59 18"
+    ],
+    "concept": "Mirrored homes",
+    "type": "Residential architecture"
+  },
+  "52": {
+    "icon": [
+      "M7 16H19V63H7Z M22 10H53V36H22Z M22 42H53V63H22Z",
+      "M3 20V62M25 39H51"
+    ],
+    "concept": "Privacy and ventilation",
+    "type": "Architecture and interiors"
+  },
+  "53": {
+    "icon": [
+      "M7 23L30 8L51 23V65H7Z M20 23H43V37H20Z",
+      "M3 21L30 4L55 21V65"
+    ],
+    "concept": "Gable and terrace",
+    "type": "Residential architecture"
+  },
+  "55": {
+    "icon": [
+      "M9 7H43V28H51V50H9Z M9 54H51V66H9Z M16 33H24V42H16Z M28 33H36V42H28Z",
+      "M47 23H55V66"
+    ],
+    "concept": "Multigenerational living",
+    "type": "Architecture and interiors"
+  },
+  "56": {
+    "icon": [
+      "M20 5H48V24H20Z M9 38L24 26L47 37V66H9Z",
+      "M15 9V27M52 16V66"
+    ],
+    "concept": "Privacy at a T-junction",
+    "type": "Architecture and interiors"
+  },
+  "06": {
+    "icon": [
+      "M16 5H46V66H16Z M20 34V46H40V34Z",
+      "M16 42H10V66"
+    ],
+    "concept": "Narrow frontage",
+    "type": "Residential architecture"
+  },
+  "09": {
+    "icon": [
+      "M20 21L37 6L53 21V66H20Z",
+      "M17 25H6V66M9 25V15H15V25"
+    ],
+    "concept": "Existing and new volumes",
+    "type": "Renovation"
+  },
+  "PDG": {
+    "icon": [
+      "M1 29L10 16H40L49 29Z M4 32H46V46H4Z M4 49L27 60H4Z M30 49H46V60H30Z",
+      "M53 60V6H57V60"
+    ],
+    "concept": "Elevated prayer hall",
+    "type": "Religious architecture"
+  }
+}
