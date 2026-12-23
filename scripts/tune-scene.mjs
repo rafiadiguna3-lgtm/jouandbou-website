@@ -33,7 +33,8 @@ export async function tuneScene(edit,entries){
   s=swap(s,'setInteracting(value){const changed','setInteracting(value){if(this.interacting===value)return;const changed');
   s=swap(s,'setVisible(value){this.suspended','setVisible(value){if(this.suspended===!value)return;this.suspended');
   s=swap(s,'let detail=this.detailModes.get(id)||false;',`const movingMap=(this.moving||this.interacting)&&this.lodMetas.has(id)&&!(front&&id===current);
-   let detail=movingMap?false:this.detailModes.get(id)||false;`);
+   let detail=this.detailModes.get(id)||false;
+   if(movingMap&&view.scale<9)detail=false;`);
   s=swap(s,'if(!this.animating&&!this.interacting||(front&&current===id)||!this.lodMetas.has(id)){','if(!movingMap&&(!this.animating&&!this.interacting||(front&&current===id)||!this.lodMetas.has(id))){');
   s=swap(s,'if(mesh.userData.glb)continue;','if(!mesh.visible||mesh.userData.glb)continue;');
   s=swap(s,'if(this.neighborhoodView.view.scale>=6)this.modelQueue.request(visible.filter(item=>item.distance<1.5).map(item=>item.id));','if(this.neighborhoodView.view.scale>=6.8)this.modelQueue.request(visible.filter(item=>item.distance<1.5).slice(0,3).map(item=>item.id));');
@@ -42,7 +43,7 @@ export async function tuneScene(edit,entries){
  await edit('software-renderer.mjs',s=>{
   const counts=JSON.stringify(Object.fromEntries(entries.map(e=>[e.id,e.mapTriangles*3])));
   s='const mapVertexCounts='+counts+';\n'+s;
-  s=swap(s,'n=p.length/3,place=model.modelMeta.placement;', 'n=(this.moving&&!(front&&current===id)&&mapVertexCounts[id])?Math.min(p.length/3,mapVertexCounts[id]):p.length/3,place=model.modelMeta.placement;');
+  s=swap(s,'n=p.length/3,place=model.modelMeta.placement;', 'n=(!front&&camera.scale<11&&mapVertexCounts[id])?Math.min(p.length/3,mapVertexCounts[id]):p.length/3,place=model.modelMeta.placement;');
   s=swap(s,'const projected=new Float32Array(n*3);','const projected=model.scratch?.length>=n*3?model.scratch:(model.scratch=new Float32Array(n*3));');
   s=swap(s,'const solid=[],translucent=[];', 'const cache=model.batches??=new Map();let batch=cache.get(n);if(!batch){batch={solid:[],translucent:[]};cache.set(n,batch);const {solid,translucent}=batch;');
   s=swap(s,'translucent.sort((a,b)=>','}const {solid,translucent}=batch;translucent.sort((a,b)=>');
