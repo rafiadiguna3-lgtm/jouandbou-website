@@ -3,21 +3,23 @@
 .study-page .editorial-heading .editorial-symbol{background:transparent}
 html:has(.study-document),body.study-document{position:static!important;inset:auto!important;display:block!important;height:auto!important;min-height:100%;width:100%;overflow:visible!important;margin:0;background:#fafafa;color:#242424;touch-action:auto;font-family:var(--jb-copy,Lato,sans-serif)}
 body.study-document .study-page,body.study-document .project-scroll{display:block!important;visibility:visible!important;position:static!important;inset:auto!important;max-width:none!important;width:100%;height:auto!important;max-height:none!important;overflow:visible!important;opacity:1;transform:none!important;pointer-events:auto;touch-action:auto}
-.study-document .sketch-options{display:flex;gap:12px;flex-wrap:wrap}
-.study-document .sketch-options img{width:110px;height:110px;object-fit:contain}
-.study-document .study-page .project-close{position:fixed!important}
+.study-page .sketch-options{display:flex;gap:12px;flex-wrap:wrap}
+.study-page .sketch-options img{width:110px;height:110px;object-fit:contain}
+.study-page .project-close{position:fixed!important}
 html:has(.study-document){overscroll-behavior-y:contain}
 html:has(.study-document .photo-viewer[open]){overflow:hidden!important}
-body.study-map>:not(#viewport):not(header):not(.study-page):not(.photo-viewer[open]){display:none!important}
 body.study-map>header nav{display:none!important}
 body.study-map .editorial-heading:focus{outline:0}
 body.study-map .study-page{background:#fafafa}
-body.study-map>#viewport{visibility:hidden!important;pointer-events:none!important;position:fixed!important}
 body.study-map .study-page .editorial-heading{outline:none}
 .study-document main.study-page{cursor:auto;user-select:text}
-.study-document .study-page .editorial-section img{display:block;width:100%;height:auto;object-fit:contain}
-.study-document .study-page .sketch-options img{width:110px;height:110px}
+.study-page .editorial-section img{display:block;width:100%;height:auto;object-fit:contain}
+.study-page .sketch-options img{width:110px;height:110px}
 .study-page .editorial-pair>*{min-width:0}
 .study-page .project-ribbon-item img{user-select:none}
 .study-page .editorial-symbol{background:transparent}
-.study-document .study-page .editorial-content{padding-bottom:98px}
+.study-page .editorial-content{padding-bottom:98px}
+
+dialog.study-page[open]{position:fixed!important;inset:0!important;margin:0!important;padding:0!important;border:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:none!important;overflow:hidden!important;animation:none!important;transform:none!important;opacity:1!important;cursor:auto;user-select:text}
+dialog.study-page .project-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+html.model-restoring :is(#viewport,#focus,#back){visibility:hidden!important;animation:none!important}
