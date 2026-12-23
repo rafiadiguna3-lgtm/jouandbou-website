@@ -86,7 +86,7 @@ export async function buildHouses(dir){
  const extra=entries.filter(e=>e.id>=52).sort((a,b)=>a.id-b.id);
  const numbers=JSON.stringify(extra.map(e=>Number(e.name.slice(2))));
  const slots=JSON.stringify(extra.map(e=>e.position));
- const labels=entries.map(e=>'names['+e.id+']='+JSON.stringify(e.name)+';').join('\n');
+ const labels=entries.map(e=>'names['+e.id+']='+JSON.stringify(e.id===20?"Nubia":e.name)+';').join('\n');
  await edit('models.mjs',s=>s.replace('export const houseNumber=i=>',labels+'\nexport const houseNumber=i=>i>=52?'+numbers+'[i-52]:')
   .replace('export const position=i=>','export const position=i=>i>=52?'+slots+'[i-52]:')
   .replace('if(row>0){ground','if(row>0 && row<8){ground'));
@@ -99,7 +99,7 @@ export async function buildHouses(dir){
   return 'const fittedHouses=new Set('+selection+');\n'+facadeScale.toString()+'\n'+s.replace(anchor,anchor+
    '\n if(meta&&fittedHouses.has(current))state.scale=facadeScale(meta.bounds,view,state,modelZoom,w<700||!desktopInput());');
  });
- await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision="+JSON.stringify(['jh49',...entries.map(e=>e.name.toLowerCase())])+".includes(asset.slice(-4))?'house-205':"));
+ await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision=asset.endsWith('mobile-jh21')?'nubia-213':"+JSON.stringify(['jh49',...entries.map(e=>e.name.toLowerCase())])+".includes(asset.slice(-4))?'house-205':"));
  await edit('renderer.mjs',s=>"import {addFacadeLines} from './facade-lines.mjs?v=205';\n"+s
   .replace('if(lod){this.mapCommit',`if(!lod && meshes.length){
    const owner=meshes[0];
@@ -136,13 +136,16 @@ export async function buildHouses(dir){
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
   await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=205'));
  }
- await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=212'));
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=213'));
  const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
  const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
  const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
  await buildDetails(dir,ids,mobileAsset,houseNumber,edit);
  await tuneScene(edit,entries);
  await paceScene(edit);
+ for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs']){
+  await edit(file,s=>s.replace(/(models|model-data|renderer|software-renderer)\.mjs\?v=(?:205|212)/g,'$1.mjs?v=213'));
+ }
  assert.equal(new Set(ids).size,50);assert.equal(new Set(ids.map(mobileAsset)).size,50);
  assert.equal(new Set(ids.map(i=>position(i).join(','))).size,50);
  for(const e of entries){

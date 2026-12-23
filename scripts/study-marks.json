@@ -58,8 +58,8 @@
   },
   "21": {
     "icon": [
-      "M4 28H25V11L56 23V60H4Z",
-      "M25 7H57V19M11 23H21"
+      "M4 42H31V60H4ZM32 31H56V34H32ZM48 36H56V60H48Z",
+      "M5 40V23L56 15V30M6 26L55 18M32 32V60H47M11 32H26V40M37 40H43V49H37Z"
     ],
     "concept": "Layered rooflines",
     "type": "Residential architecture"
