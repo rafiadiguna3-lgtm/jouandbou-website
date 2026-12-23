@@ -100,7 +100,7 @@ export async function buildHouses(dir){
    '\n if(meta&&fittedHouses.has(current))state.scale=facadeScale(meta.bounds,view,state,modelZoom,w<700||!desktopInput());');
  });
  await edit('model-data.mjs',s=>s.replace('const assetRevision=',"const assetRevision=asset.endsWith('mobile-jh21')?'nubia-214':"+JSON.stringify(['jh49',...entries.map(e=>e.name.toLowerCase())])+".includes(asset.slice(-4))?'house-205':"));
- await edit('renderer.mjs',s=>"import {addFacadeLines} from './facade-lines.mjs?v=205';\n"+s
+ await edit('renderer.mjs',s=>"import {addFacadeLines} from './facade-lines.mjs?v=215';\n"+s
   .replace('if(lod){this.mapCommit',`if(!lod && meshes.length){
    const owner=meshes[0];
    owner.userData.drawFacade=()=>addFacadeLines(THREE,owner,sharedPosition,sharedColor,meta.indexCount?new Uint32Array(buffer,meta.vertexCount*16,meta.indexCount):null);
@@ -111,11 +111,11 @@ export async function buildHouses(dir){
     const show=mesh.visible&&front&&current===id&&view.t>.98;
     if(show&&!mesh.userData.facade)mesh.userData.drawFacade();
     if(mesh.userData.facade)mesh.userData.facade.visible=show;
-    if(mesh.userData.slab)mesh.userData.slab.visible=show&&view.pitch<0;
+    if(mesh.userData.slab)mesh.userData.slab.visible=show;
    }`));
- await edit('software-renderer.mjs',s=>"import {edgeIndices,withBase} from './facade-lines.mjs?v=205';\n"+s
+ await edit('software-renderer.mjs',s=>"import {edgeIndices,withBase} from './facade-lines.mjs?v=215';\n"+s
   .replace('const p=model.positions,c=',`const source=model;
-  if(front&&current===id&&camera.t>.98&&camera.pitch<0)model=source.capped??=withBase(source);
+  if(front&&current===id&&camera.t>.98)model=source.capped??=withBase(source);
   const p=model.positions,c=`)
   .replace('this.offscreen.width=iw;',`if(front&&current===id&&camera.t>.98){
    const edges=source.facadeEdges??=edgeIndices(source.positions,source.colors,null);
@@ -136,7 +136,7 @@ export async function buildHouses(dir){
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs','project-access.mjs','navigation.mjs']){
   await edit(file,s=>s.replace(/(model-data|glb-assets|models|project-access|software-renderer|renderer|navigation)\.mjs\?v=\d+/g,'$1.mjs?v=205'));
  }
- await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=214'));
+ await edit('index.html',s=>s.replace(/app\.mjs\?v=\d+/g,'app.mjs?v=215'));
  const {glbIds,mobileAsset}=await import(new URL('glb-assets.mjs',dir));
  const {position,houseNumber,buildWorld}=await import(new URL('models.mjs',dir));
  const ids=[0,9,13,29,44,...glbIds],world=buildWorld();
@@ -144,7 +144,7 @@ export async function buildHouses(dir){
  await tuneScene(edit,entries);
  await paceScene(edit);
  for(const file of ['app.mjs','renderer.mjs','software-renderer.mjs']){
-  await edit(file,s=>s.replace(/(models|model-data|renderer|software-renderer)\.mjs\?v=(?:205|212)/g,'$1.mjs?v=214'));
+  await edit(file,s=>s.replace(/(models|model-data|renderer|software-renderer)\.mjs\?v=(?:205|212)/g,'$1.mjs?v=215'));
  }
  assert.equal(new Set(ids).size,50);assert.equal(new Set(ids.map(mobileAsset)).size,50);
  assert.equal(new Set(ids.map(i=>position(i).join(','))).size,50);

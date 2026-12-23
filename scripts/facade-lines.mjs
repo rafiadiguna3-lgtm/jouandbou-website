@@ -77,7 +77,9 @@ export function footprint(p,index){
  }
  const out=[],ends=new Map();y-=.009;
  for(let z=0;z<240;z++){
-  const inside=x=>x<=xs[z][1]&&zs[x][0]<=z&&zs[x][1]>=z;
+  // Fill an open carport between its two side boundaries, up to the front (+Z).
+  // Require a floor or wall behind each cell. Never extend past either side.
+  const inside=x=>x<=xs[z][1]&&zs[x][0]<=z;
   for(let x=xs[z][0];x<=xs[z][1];){
    if(!inside(x)){x++;continue}
    const start=x;while(inside(x))x++;
